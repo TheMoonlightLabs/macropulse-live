@@ -1,0 +1,28 @@
+{
+  "name": "macropulse-live",
+  "version": "0.1.0",
+  "description": "Zero-dependency live macro, crypto, Treasury, and SEC EDGAR data API & Cloudflare Worker with SHA-256 provenance receipts and compute-wager oracle helpers.",
+  "type": "module",
+  "main": "worker.mjs",
+  "bin": {
+    "macropulse": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/macropulse.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "cloudflare-worker",
+    "macro",
+    "crypto",
+    "fred",
+    "sec-edgar",
+    "treasury",
+    "x402",
+    "oracle",
+    "provenance"
+  ],
+  "license": "MIT"
+}
