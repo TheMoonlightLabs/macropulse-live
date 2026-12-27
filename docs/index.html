@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MacroPulse — Live Macro, Crypto, Treasury &amp; SEC EDGAR Terminal</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #233047; --text: #e6edf7; --muted: #8b9bb4; --accent: #38bdf8; --ok: #34d399; }
+    body { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--text); padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: var(--accent); }
+    p.sub { margin: 0 0 20px; color: var(--muted); }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; font-family: inherit; }
+    input { flex: 1; min-width: 240px; }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .val { font-size: 1.35rem; font-weight: 700; margin-top: 6px; color: var(--ok); }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow: auto; max-height: 460px; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>MacroPulse Live Terminal</h1>
+    <p class="sub">Keyless Coinbase Exchange, FRED, US Treasury Fiscal Data &amp; SEC EDGAR with SHA-256 Provenance Receipts &amp; x402 Batch Rail.</p>
+    <div class="bar">
+      <input id="apiBase" value="https://omar-macropulse-live.workers.dev" aria-label="Worker API Base URL" />
+      <button onclick="load('/v1/snapshot')">Snapshot</button>
+      <button onclick="load('/v1/crypto?pair=BTC-USD')">BTC-USD</button>
+      <button onclick="load('/v1/fred?series=DGS10&limit=10')">FRED DGS10</button>
+      <button onclick="load('/v1/treasury?limit=5')">US Treasury</button>
+      <button onclick="load('/v1/sec?ticker=AAPL&limit=5')">SEC AAPL</button>
+    </div>
+    <div class="grid" id="cards">
+      <div class="card"><div class="label">BTC-USD Spot</div><div class="val" id="btc">--</div></div>
+      <div class="card"><div class="label">10Y Treasury (DGS10)</div><div class="val" id="dgs10">--</div></div>
+      <div class="card"><div class="label">Provenance SHA-256</div><div class="val" id="sha" style="font-size:0.85rem;word-break:break-all;">--</div></div>
+    </div>
+    <pre id="out">Click Snapshot or any feed button to query live upstreams...</pre>
+  </div>
+  <script>
+    async function load(path) {
+      const base = document.getElementById('apiBase').value.replace(/\/$/, '');
+      const out = document.getElementById('out');
+      out.textContent = 'Fetching ' + base + path + ' ...';
+      try {
+        const res = await fetch(base + path);
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        if (data?.data?.btc_usd?.price) document.getElementById('btc').textContent = '$' + data.data.btc_usd.price.toLocaleString();
+        if (data?.data?.price) document.getElementById('btc').textContent = '$' + data.data.price.toLocaleString();
+        if (data?.data?.fred_dgs10?.latest?.value) document.getElementById('dgs10').textContent = data.data.fred_dgs10.latest.value + '%';
+        if (data?.data?.latest?.value) document.getElementById('dgs10').textContent = data.data.latest.value + '%';
+        if (data?.provenance?.payload_sha256) document.getElementById('sha').textContent = data.provenance.payload_sha256.slice(0, 24) + '...';
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
