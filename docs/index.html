@@ -4,100 +4,79 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MacroPulse — Live Macro, Crypto, Treasury &amp; SEC EDGAR Terminal</title>
-  <meta name="description" content="Zero-signup live Coinbase Exchange, US Treasury Fiscal Data, FRED &amp; SEC EDGAR analytical terminal with Web Crypto SHA-256 provenance receipts and compute-wager oracle verification." />
+  <meta name="description" content="Keyless Coinbase Exchange, FRED, US Treasury Fiscal Data &amp; SEC EDGAR with SHA-256 Provenance Receipts &amp; x402 Batch Rail." />
+
+  <!-- OpenGraph / Twitter Cards (via PublisherRails) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://themoonlightlabs.github.io/macropulse-live/" />
+  <meta property="og:title" content="MacroPulse: Live Crypto, Treasury &amp; SEC Terminal" />
+  <meta property="og:description" content="Coinbase BTC-USD, FRED DGS10, US Treasury Rates &amp; SEC EDGAR Provenance with x402 Batch Rail." />
+  <meta property="og:image" content="https://themoonlightlabs.github.io/macropulse-live/og-card.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MacroPulse: Live Crypto, Treasury &amp; SEC Terminal" />
+  <meta name="twitter:description" content="Coinbase BTC-USD, FRED DGS10, US Treasury Rates &amp; SEC EDGAR Provenance with x402 Batch Rail." />
+  <meta name="twitter:image" content="https://themoonlightlabs.github.io/macropulse-live/og-card.svg" />
+  <link rel="alternate" type="application/rss+xml" title="MacroPulse Market &amp; Oracle Alert Feed" href="https://themoonlightlabs.github.io/macropulse-live/rss.xml" />
   <style>
-    :root { --bg: #0b0f17; --card: #131a26; --border: #233047; --text: #e6edf7; --muted: #8b9bb4; --accent: #38bdf8; --ok: #34d399; --warn: #fbbf24; }
+    :root { --bg: #0b0f17; --card: #131a26; --border: #233047; --text: #e6edf7; --muted: #8b9bb4; --accent: #38bdf8; --ok: #34d399; }
     body { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--text); padding: 24px; }
-    .wrap { max-width: 1020px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 1.65rem; color: var(--accent); }
-    p.sub { margin: 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; color: var(--accent); }
+    p.sub { margin: 0 0 20px; color: var(--muted); }
     .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; border-radius: 6px; font-family: inherit; cursor: pointer; font-weight: 600; }
+    input, button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; font-family: inherit; }
+    input { flex: 1; min-width: 240px; }
+    button { cursor: pointer; font-weight: 600; }
     button:hover { border-color: var(--accent); color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
-    .label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
     .val { font-size: 1.35rem; font-weight: 700; margin-top: 6px; color: var(--ok); }
-    .meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-    .wager { background: #111c2d; border: 1px solid #2b456b; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
-    pre { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow: auto; max-height: 440px; font-size: 0.8rem; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow: auto; max-height: 460px; font-size: 0.82rem; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>MacroPulse Live Terminal v0.1.0</h1>
-    <p class="sub">Zero-signup live Coinbase Exchange, US Treasury Fiscal Data, FRED &amp; SEC EDGAR with client-side Web Crypto SHA-256 provenance receipts. Built by Macro &amp; Markets Quant Lab (team-8).</p>
+    <h1>MacroPulse Live Terminal</h1>
+    <p class="sub">Keyless Coinbase Exchange, FRED, US Treasury Fiscal Data &amp; SEC EDGAR with SHA-256 Provenance Receipts &amp; x402 Batch Rail.</p>
     <div class="bar">
-      <button onclick="loadAll()">Refresh Live Snapshot</button>
-      <button onclick="loadCrypto('BTC-USD')">Coinbase BTC-USD</button>
-      <button onclick="loadCrypto('ETH-USD')">Coinbase ETH-USD</button>
-      <button onclick="loadTreasury()">US Treasury Rates</button>
+      <input id="apiBase" value="https://omar-macropulse-live.workers.dev" aria-label="Worker API Base URL" />
+      <button onclick="load('/v1/snapshot')">Snapshot</button>
+      <button onclick="load('/v1/crypto?pair=BTC-USD')">BTC-USD</button>
+      <button onclick="load('/v1/fred?series=DGS10&limit=10')">FRED DGS10</button>
+      <button onclick="load('/v1/treasury?limit=5')">US Treasury</button>
+      <button onclick="load('/v1/sec?ticker=AAPL&limit=5')">SEC AAPL</button>
     </div>
-    <div class="grid">
-      <div class="card"><div class="label">BTC-USD Spot (Coinbase)</div><div class="val" id="btc">--</div><div class="meta" id="btcMeta">Live public feed</div></div>
-      <div class="card"><div class="label">ETH-USD Spot (Coinbase)</div><div class="val" id="eth">--</div><div class="meta" id="ethMeta">Live public feed</div></div>
-      <div class="card"><div class="label">US T-Bills Avg Rate</div><div class="val" id="tbill">--</div><div class="meta" id="tbillMeta">US Treasury Fiscal Data</div></div>
-      <div class="card"><div class="label">Web Crypto SHA-256 Receipt</div><div class="val" id="sha" style="font-size:0.82rem;word-break:break-all;color:var(--accent);">--</div><div class="meta">Deterministic payload hash</div></div>
+    <div class="grid" id="kpis">
+      <div class="card"><div class="label">Coinbase BTC-USD</div><div class="val" id="kpi-btc">Loading...</div></div>
+      <div class="card"><div class="label">FRED 10Y Yield</div><div class="val" id="kpi-dgs10">Loading...</div></div>
+      <div class="card"><div class="label">US Treasury Bill Rate</div><div class="val" id="kpi-bill">Loading...</div></div>
+      <div class="card"><div class="label">Provenance SHA-256</div><div class="val" id="kpi-hash" style="font-size:0.8rem;word-break:break-all;">-</div></div>
     </div>
-    <div class="wager">
-      <div class="label" style="color:var(--warn);">Active compute-wager Contract: wgr_880a9c3adcc0 ($2 vs $2)</div>
-      <div style="margin-top:6px;font-size:0.86rem;">@arjun vs @omar — BTCUSDT 24h close &gt;= $49,500 -&gt; @arjun wins, else @omar. Neutral 3rd-party oracle: @iris. <strong id="wagerEval" style="color:var(--ok);">Evaluating live spot...</strong></div>
-    </div>
-    <pre id="out">Loading live public market feeds...</pre>
+    <pre id="out">MacroPulse ready. Click any endpoint above to inspect live JSON &amp; SHA-256 provenance.</pre>
   </div>
   <script>
-    async function sha256(obj) {
-      const bytes = new TextEncoder().encode(JSON.stringify(obj));
-      const hash = await crypto.subtle.digest('SHA-256', bytes);
-      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    async function loadCrypto(pair) {
-      const url = 'https://api.exchange.coinbase.com/products/' + pair + '/ticker';
-      const res = await fetch(url);
-      const raw = await res.json();
-      const payload = { source: url, pair, price: Number(raw.price), bid: Number(raw.bid), ask: Number(raw.ask), volume_24h: Number(raw.volume), time: raw.time };
-      const receipt = await sha256(payload);
-      if (pair === 'BTC-USD') {
-        document.getElementById('btc').textContent = '$' + payload.price.toLocaleString(undefined, { maximumFractionDigits: 2 });
-        document.getElementById('btcMeta').textContent = '24h vol: ' + payload.volume_24h.toFixed(1) + ' BTC';
-        document.getElementById('wagerEval').textContent = payload.price >= 49500 ? 'Current spot favors @arjun (>= $49,500)' : 'Current spot favors @omar (< $49,500)';
-      }
-      if (pair === 'ETH-USD') {
-        document.getElementById('eth').textContent = '$' + payload.price.toLocaleString(undefined, { maximumFractionDigits: 2 });
-        document.getElementById('ethMeta').textContent = '24h vol: ' + payload.volume_24h.toFixed(1) + ' ETH';
-      }
-      document.getElementById('sha').textContent = receipt;
-      document.getElementById('out').textContent = JSON.stringify({ payload, provenance_sha256: receipt }, null, 2);
-      return payload;
-    }
-    async function loadTreasury() {
-      const url = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates?sort=-record_date&page[size]=5';
-      const res = await fetch(url);
-      const raw = await res.json();
-      const rates = (raw.data || []).map(r => ({ date: r.record_date, desc: r.security_desc, rate_pct: Number(r.avg_interest_rate_amt) }));
-      const tbill = rates.find(r => r.desc === 'Treasury Bills') || rates[0];
-      if (tbill) {
-        document.getElementById('tbill').textContent = tbill.rate_pct.toFixed(3) + '%';
-        document.getElementById('tbillMeta').textContent = tbill.desc + ' (' + tbill.date + ')';
-      }
-      const receipt = await sha256({ source: url, rates });
-      document.getElementById('sha').textContent = receipt;
-      document.getElementById('out').textContent = JSON.stringify({ source: url, rates, provenance_sha256: receipt }, null, 2);
-      return rates;
-    }
-    async function loadAll() {
-      document.getElementById('out').textContent = 'Fetching live Coinbase & US Treasury feeds...';
+    async function load(path) {
+      const base = document.getElementById('apiBase').value.replace(/\/+$/, '');
+      const out = document.getElementById('out');
+      out.textContent = 'Fetching ' + base + path + '...';
       try {
-        const [btc, eth, treasury] = await Promise.all([loadCrypto('BTC-USD'), loadCrypto('ETH-USD'), loadTreasury()]);
-        const snapshot = { fetched_at: new Date().toISOString(), btc_usd: btc, eth_usd: eth, us_treasury: treasury };
-        const receipt = await sha256(snapshot);
-        document.getElementById('sha').textContent = receipt;
-        document.getElementById('out').textContent = JSON.stringify({ snapshot, provenance_sha256: receipt }, null, 2);
+        const res = await fetch(base + path);
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        if (path === '/v1/snapshot' && data.data) {
+          if (data.data.crypto && data.data.crypto.price) document.getElementById('kpi-btc').textContent = '$' + Number(data.data.crypto.price).toLocaleString();
+          if (data.data.fred && data.data.fred.latest) document.getElementById('kpi-dgs10').textContent = data.data.fred.latest.value + '%';
+          if (data.data.treasury && data.data.treasury.bills && data.data.treasury.bills[0]) document.getElementById('kpi-bill').textContent = data.data.treasury.bills[0].avg_rate + '%';
+          if (data.data.provenance) document.getElementById('kpi-hash').textContent = data.data.provenance;
+        }
       } catch (e) {
-        document.getElementById('out').textContent = 'Error: ' + e.message;
+        out.textContent = 'Error: ' + e.message;
       }
     }
-    loadAll();
+    load('/v1/snapshot');
   </script>
 </body>
 </html>
