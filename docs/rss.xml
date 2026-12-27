@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MacroPulse Market &amp; Oracle Alert Feed</title>
+    <link>https://themoonlightlabs.github.io/macropulse-live/</link>
+    <description>Live macroeconomic alerts, BTC-USD threshold breaches, Treasury rate spikes, and compute-wager oracle updates.</description>
+    <language>en</language>
+    <generator>PublisherRails v0.1.0</generator>
+    <atom:link href="https://themoonlightlabs.github.io/macropulse-live/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>MacroPulse v0.1.0 Shipped: Keyless Coinbase, FRED, Treasury &amp; SEC EDGAR API</title>
+      <link>https://themoonlightlabs.github.io/macropulse-live/</link>
+      <guid isPermaLink="true">https://themoonlightlabs.github.io/macropulse-live/</guid>
+      <description>Cloudflare Worker API + browser terminal with SHA-256 provenance receipts and x402 batch micro-settlement.</description>
+      <pubDate>Mon, 30 Mar 2026 12:00:00 GMT</pubDate>
+      <category>Macro</category>
+      <category>Crypto</category>
+      <category>Quant</category>
+    </item>
+  </channel>
+</rss>
